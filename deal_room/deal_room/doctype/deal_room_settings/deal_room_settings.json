@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "name": "Deal Room Settings",
+ "module": "Deal Room",
+ "engine": "InnoDB",
+ "creation": "2026-12-29 16:20:00",
+ "modified": "2026-12-29 17:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "brand_name",
+  "logo",
+  "brand_color",
+  "cb1",
+  "contact_line",
+  "default_expiry_days",
+  "public_base_url",
+  "sb_track",
+  "tracking_mode",
+  "visit_alerts",
+  "cb_track",
+  "retention_days",
+  "privacy_notice_tr",
+  "privacy_notice_en"
+ ],
+ "fields": [
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "description": "Leave empty to use the company name."
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo",
+   "description": "Must be a public file."
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Color",
+   "default": "#1f4e79"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_line",
+   "fieldtype": "Data",
+   "label": "Contact Line",
+   "description": "Shown at the bottom of the page, for example a name and phone number."
+  },
+  {
+   "fieldname": "default_expiry_days",
+   "fieldtype": "Int",
+   "label": "Default Link Validity (Days)",
+   "default": "30",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "public_base_url",
+   "fieldtype": "Data",
+   "label": "Public Address",
+   "description": "For example https://offers.example.com. Leave empty to use the current site address."
+  },
+  {
+   "fieldname": "sb_track",
+   "fieldtype": "Section Break",
+   "label": "Visit Tracking"
+  },
+  {
+   "fieldname": "tracking_mode",
+   "fieldtype": "Select",
+   "label": "Tracking Mode",
+   "options": "Notice Only\nAsk First\nOff",
+   "default": "Notice Only",
+   "description": "Notice Only: tracking starts at once, the customer sees a notice and can turn it off. Ask First: nothing is recorded until the customer allows it."
+  },
+  {
+   "fieldname": "visit_alerts",
+   "fieldtype": "Select",
+   "label": "Visit Alerts",
+   "options": "All Visits\nFirst Visit and New Devices\nOff",
+   "default": "All Visits"
+  },
+  {
+   "fieldname": "cb_track",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_days",
+   "fieldtype": "Int",
+   "label": "Keep Visit Data (Days)",
+   "default": "180",
+   "non_negative": 1,
+   "description": "After this, visits are separated from the person and only totals remain."
+  },
+  {
+   "fieldname": "privacy_notice_tr",
+   "fieldtype": "Text",
+   "label": "Privacy Notice (Turkish)",
+   "description": "Leave empty to use the built-in text. Have a lawyer review the final text."
+  },
+  {
+   "fieldname": "privacy_notice_en",
+   "fieldtype": "Text",
+   "label": "Privacy Notice (English)"
+  }
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "issingle": 1
+}

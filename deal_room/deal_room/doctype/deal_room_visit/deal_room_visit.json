@@ -1,0 +1,161 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "name": "Deal Room Visit",
+ "module": "Deal Room",
+ "engine": "InnoDB",
+ "creation": "2026-12-29 17:00:00",
+ "modified": "2026-12-29 17:00:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "room",
+  "link",
+  "version",
+  "kind",
+  "device",
+  "basis",
+  "started_on",
+  "last_seen",
+  "active_seconds",
+  "sections",
+  "documents",
+  "visitor",
+  "anonymized"
+ ],
+ "fields": [
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "label": "Deal Room",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Deal Room",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "link",
+   "fieldtype": "Link",
+   "label": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Deal Room Link",
+   "search_index": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Link",
+   "label": "Version",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Deal Room Version"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Type",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "First Visit\nNew Device\nReturn",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "device",
+   "fieldtype": "Data",
+   "label": "Device",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Select",
+   "label": "Basis",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Notice\nConsent"
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_seen",
+   "fieldtype": "Datetime",
+   "label": "Last Seen",
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "active_seconds",
+   "fieldtype": "Float",
+   "label": "Active Seconds",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sections",
+   "fieldtype": "Code",
+   "label": "Sections",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "JSON"
+  },
+  {
+   "fieldname": "documents",
+   "fieldtype": "Code",
+   "label": "Opened Documents",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "JSON"
+  },
+  {
+   "fieldname": "visitor",
+   "fieldtype": "Data",
+   "label": "Visitor",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "report_hide": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "anonymized",
+   "fieldtype": "Check",
+   "label": "Anonymized",
+   "read_only": 1,
+   "no_copy": 1,
+   "default": "0"
+  }
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "hash",
+ "in_create": 1
+}
