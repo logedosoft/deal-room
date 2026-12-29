@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t.offer }} {{ q.name }} | {{ brand }}</title>
+<style>
+:root{--brand:{{ color }};--ink:#1d2733;--soft:#566573;--line:#dde3e8;--bg:#f3f5f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:var(--brand);color:#fff;padding:28px 0 32px}
+header img{max-height:48px;max-width:200px;background:#fff;border-radius:6px;padding:6px;display:block;margin-bottom:16px}
+header .brand{margin:0;opacity:.85}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:4px 0 0}
+h2{font-size:1.15rem;margin:0 0 16px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;margin:20px 0}
+.note{padding:12px 0;background:#fff4d6;border-bottom:1px solid #ecd9a0}
+.note.bad{background:#fde5e1;border-color:#f0bdb4;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:0}
+dt{color:var(--soft);font-size:.875rem}dd{margin:0;font-weight:600}
+.message{white-space:pre-line;margin:0 0 20px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:.875rem;font-weight:600;color:var(--soft)}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.name{font-weight:600}.desc{color:var(--soft);font-size:.925rem}.desc img,.terms img{max-width:100%;height:auto}
+.pic{max-width:120px;max-height:90px;border-radius:6px;display:block;margin-bottom:8px}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:4px;padding:1px 7px;color:var(--soft)}
+.sum{max-width:460px;margin-left:auto}.sum div{display:flex;justify-content:space-between;gap:20px;padding:7px 0}
+.sum .grand{border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-size:1.25rem;font-weight:700}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0;padding-bottom:0}.rows tr:last-child td{border:0;padding-bottom:0}
+.desc p,.terms p{margin:0 0 8px}.desc ul,.desc ol,.terms ul,.terms ol{margin:4px 0 8px;padding-left:20px}a{color:var(--brand);font-weight:600}
+.terms{overflow-x:auto}.info{background:#e8eff5;border-color:#c9d7e3}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.bar span{flex:1 1 280px}
+form.inline{display:block}button.small{background:#fff;color:var(--brand);padding:6px 14px}
+.ok{background:#e2f3e6;border-color:#b5dcbf}
+form{display:grid;gap:16px;max-width:620px}label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:inherit;color:inherit;width:100%;padding:10px 12px;border:1px solid #8b98a5;border-radius:6px;background:#fff}
+textarea{min-height:120px;resize:vertical}.check{display:flex;gap:12px;font-weight:400;align-items:flex-start}.check input{width:20px;height:20px;flex:none;margin:3px 0 0}
+button,.btn{font:inherit;font-weight:600;background:var(--brand);color:#fff;border:2px solid var(--brand);border-radius:6px;padding:10px 22px;cursor:pointer;justify-self:start;text-decoration:none;display:inline-block}
+.btn.alt{background:#fff;color:var(--brand)}:focus-visible{outline:3px solid #f2b431;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;justify-content:flex-end}
+.thread{margin:0 0 24px;padding:0 0 20px;border-bottom:1px solid var(--line)}.thread p{white-space:pre-line;margin:4px 0}.reply{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:10px 14px;margin-top:10px}
+footer{color:var(--soft);padding:8px 0 40px}
+@media(max-width:700px){
+ .wrap{padding:0 16px}section{padding:18px 16px;margin:14px 0}
+ .rows thead{display:none}.rows tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.rows tr:last-child{border:0;padding-bottom:0}
+ .rows td{display:block;border:0;padding:3px 0}
+ .rows td.num{display:flex;justify-content:space-between;gap:16px;white-space:normal}.rows td.num::before{content:attr(data-label);color:var(--soft)}
+ .rows td.empty{display:none}
+}
+@media print{.noprint{display:none}body{background:#fff}section{break-inside:avoid;border:0;padding:0}.note{display:none}}
+</style>
+</head>
+<body{% if measuring %} data-track="/deal-room/{{ room.public_id }}/track" data-key="{{ form_key }}"{% endif %}>
+{% macro hidden(kind) %}<input type="hidden" name="form_key" value="{{ form_key }}">{% if csrf %}<input type="hidden" name="csrf_token" value="{{ csrf }}">{% endif %}{% if kind %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}{% endmacro %}
+{% macro choose(value, label, cls="") %}<form method="post" class="inline" action="/deal-room/{{ room.public_id }}/send">{{ hidden("tracking") }}<button class="small {{ cls }}" name="choice" value="{{ value }}">{{ label }}</button></form>{% endmacro %}
+{% if measuring and tracking_mode == "Notice Only" %}<div class="note info noprint"><div class="wrap bar"><span>{{ t.track_notice }} <a href="#privacy">{{ t.details }}</a></span>{{ choose("0", t.turn_off) }}</div></div>
+{% elif tracking_mode == "Ask First" and tracking_choice not in ("0", "1") %}<div class="note info noprint"><div class="wrap bar"><span>{{ t.track_ask }} <a href="#privacy">{{ t.details }}</a></span>{{ choose("1", t.allow) }}{{ choose("0", t.refuse) }}</div></div>{% endif %}
+{% if preview %}<div class="note"><div class="wrap">{{ t.preview }}</div></div>{% endif %}
+{% if state != "current" %}<div class="note bad" role="status"><div class="wrap">{{ t["state_" ~ state] }}
+{% if state == "superseded" %}<a href="/deal-room/{{ room.public_id }}">{{ t.see_current }}</a>{% endif %}</div></div>{% endif %}
+{% if notice %}<div class="note {{ "ok" if notice_ok else "bad" }}" id="msg" role="status"><div class="wrap">{{ notice }}</div></div>{% endif %}
+{% if accepted and not notice_ok %}<div class="note ok"><div class="wrap">{{ t.accepted_by.format(name=accepted.full_name) }}</div></div>{% endif %}
+<header><div class="wrap">
+{% if logo %}<img src="{{ logo }}" alt="{{ brand }}">{% endif %}
+<p class="brand">{{ brand }}</p><h1>{{ t.offer }} {{ q.name }}</h1>
+</div></header>
+<main class="wrap">
+<section data-s="overview">
+{% if room.message %}<p class="message">{{ room.message }}</p>{% endif %}
+<dl class="facts">
+<div><dt>{{ t.prepared_for }}</dt><dd>{{ q.customer_name }}</dd></div>
+{% if q.contact_display %}<div><dt>{{ t.attention }}</dt><dd>{{ q.contact_display }}</dd></div>{% endif %}
+<div><dt>{{ t.date }}</dt><dd>{{ q.transaction_date|date }}</dd></div>
+{% if q.valid_till %}<div><dt>{{ t.valid_till }}</dt><dd>{{ q.valid_till|date }}</dd></div>{% endif %}
+</dl></section>
+
+<section data-s="lines"><h2>{{ t.lines_title }}</h2>
+<table class="rows"><thead><tr><th>{{ t.item }}</th><th class="num">{{ t.qty }}</th><th class="num">{{ t.rate }}</th><th class="num">{{ t.discount }}</th><th class="num">{{ t.amount }}</th></tr></thead><tbody>
+{% for line in q.lines %}<tr id="k-{{ line.key }}"><td>
+{% if line.image %}<img class="pic" src="/deal-room/{{ room.public_id }}/image/{{ line.key }}?v={{ version.version_no }}" alt="">{% endif %}
+<div class="name">{{ line.name }}</div>{% if line.description %}<div class="desc">{{ line.description|clean_html }}</div>{% endif %}
+{% if line.alternative %}<span class="tag">{{ t.alternative }}</span>{% endif %}{% if line.free %}<span class="tag">{{ t.free }}</span>{% endif %}</td>
+<td class="num" data-label="{{ t.qty }}">{{ line.qty.text }} {{ line.uom }}</td>
+<td class="num" data-label="{{ t.rate }}">{{ line.rate.text }}</td>
+<td class="num{% if not line.discount %} empty{% endif %}" data-label="{{ t.discount }}">{% if line.discount %}{{ line.discount.text }}{% endif %}</td>
+<td class="num" data-label="{{ t.amount }}">{{ line.amount.text }}</td></tr>{% endfor %}
+</tbody></table></section>
+
+<section data-s="summary"><h2>{{ t.summary }}</h2><div class="sum num">
+<div><span>{{ t.total }}</span><span>{{ q.total.text }}</span></div>
+{% if q.discount_amount %}<div><span>{{ t.discount }}</span><span>- {{ q.discount_amount.text }}</span></div>{% endif %}
+{% if q.net_total.value != q.total.value %}<div><span>{{ t.net_total }}</span><span>{{ q.net_total.text }}</span></div>{% endif %}
+{% for tax in q.taxes %}<div><span>{{ tax.description }}{% if tax.included %} ({{ t.included }}){% endif %}</span><span>{{ tax.amount.text }}</span></div>{% endfor %}
+<div class="grand"><span>{{ t.grand_total }}</span><span>{{ q.grand_total.text }}</span></div>
+{% if q.rounded_total %}<div><span>{{ t.rounded_total }}</span><span>{{ q.rounded_total.text }}</span></div>{% endif %}
+</div>
+{% if state == "current" and not preview %}<div class="actions noprint"><a class="btn alt" href="#ask">{{ t.ask_title }}</a>{% if not accepted %}<a class="btn" href="#accept">{{ t.accept_title }}</a>{% endif %}</div>{% endif %}
+</section>
+
+{% if q.payment_schedule %}<section data-s="payment"><h2>{{ t.payment }}</h2><ul class="list">
+{% for p in q.payment_schedule %}<li><span>{{ p.description }} {{ p.portion.text }}<br><span class="desc">{{ t.due }}: {{ p.due_date|date }}</span></span><strong class="num">{{ p.amount.text }}</strong></li>{% endfor %}
+</ul></section>{% endif %}
+
+{% if assets %}<section data-s="documents"><h2>{{ t.documents }}</h2><ul class="list">
+{% for a in assets %}<li><span>{{ a.title }}</span><a data-doc="{{ a.public_key }}" target="_blank" rel="noopener noreferrer" href="{% if a.file %}/deal-room/{{ room.public_id }}/file/{{ a.public_key }}{% else %}{{ a.url }}{% endif %}">{{ t.open }}</a></li>{% endfor %}
+</ul></section>{% endif %}
+
+{% if q.terms %}<section data-s="terms"><h2>{{ t.terms }}</h2><div class="terms">{{ q.terms|clean_html }}</div></section>{% endif %}
+
+{% if not preview and state not in ("superseded", "closed") %}<section id="ask" data-s="ask" class="noprint"><h2>{{ t.ask_title }}</h2>
+{% for m in messages %}<div class="thread"><strong>{{ t.question_sent if m.kind == "Question" else t.revision_sent }}</strong> <span class="desc">{{ m.creation|date }}{% if m.line_name %}, {{ m.line_name }}{% endif %}</span><p>{{ m.body }}</p>
+{% if m.reply %}<div class="reply"><strong>{{ t.reply }}</strong><p>{{ m.reply }}</p></div>{% else %}<span class="tag">{{ t.waiting }}</span>{% endif %}</div>{% endfor %}
+<form method="post" action="/deal-room/{{ room.public_id }}/send">{{ hidden("") }}
+<label>{{ t.kind }}<select name="kind"><option value="question">{{ t.question }}</option><option value="revision">{{ t.revision }}</option></select></label>
+<label>{{ t.related }}<select name="line"><option value="">{{ t.general }}</option>{% for line in q.lines %}<option value="{{ line.key }}">{{ line.name }}</option>{% endfor %}</select></label>
+<label>{{ t.your_message }}<textarea name="body" required maxlength="2000"></textarea></label>
+<button>{{ t.send }}</button></form></section>{% endif %}
+
+{% if not preview and state == "current" and not accepted %}<section id="accept" data-s="accept" class="noprint"><h2>{{ t.accept_title }}</h2>
+<form method="post" action="/deal-room/{{ room.public_id }}/send">{{ hidden("accept") }}<input type="hidden" name="version" value="{{ version.version_no }}">
+<label>{{ t.full_name }}<input name="full_name" required maxlength="140" autocomplete="name"></label>
+<label>{{ t.job_title }}<input name="job_title" maxlength="140" autocomplete="organization-title"></label>
+<label>{{ t.email }}<input type="email" name="email" required maxlength="140" autocomplete="email"></label>
+<label class="check"><input type="checkbox" name="agree" value="1" required><span>{{ t.agree.format(quotation=q.name, total=(q.rounded_total or q.grand_total).text, customer=q.customer_name) }}{% if q.lines|selectattr("alternative")|list %} {{ t.accept_alternatives }}{% endif %}</span></label>
+<div class="desc">{{ t.accept_note }}</div>
+<button>{{ t.accept_title }}</button></form></section>{% endif %}
+
+{% if versions|length > 1 %}<section data-s="history"><h2>{{ t.history }}</h2><ul class="list">
+{% for v in versions %}<li><span>{{ t.version }} {{ v.version_no }}{% if v.name == room.current_version %} ({{ t.current_version }}){% endif %}<br><span class="desc">{{ v.published_on|date }}</span></span>
+<a href="/deal-room/{{ room.public_id }}{% if v.name != room.current_version %}?v={{ v.version_no }}{% endif %}">{{ t.open }}</a></li>{% endfor %}
+</ul></section>{% endif %}
+{% if tracking_mode != "Off" %}<section id="privacy" class="noprint"><h2>{{ t.privacy }}</h2><p class="message">{{ privacy }}</p>
+<div class="bar"><span>{{ t.is_on if measuring else t.is_off }}</span>{% if measuring %}{{ choose("0", t.turn_off) }}{% else %}{{ choose("1", t.turn_on) }}{% endif %}</div></section>{% endif %}
+</main>
+<footer class="wrap">{{ contact or brand }}</footer>
+{% if measuring %}<script nonce="{{ nonce }}">{% include "track.js" %}</script>{% endif %}
+</body></html>

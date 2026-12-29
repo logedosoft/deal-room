@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "name": "Deal Room Message",
+ "module": "Deal Room",
+ "engine": "InnoDB",
+ "creation": "2026-12-29 16:40:00",
+ "modified": "2026-12-29 16:40:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "room",
+  "version",
+  "link",
+  "kind",
+  "sender",
+  "line_name",
+  "body",
+  "status",
+  "reply",
+  "replied_by",
+  "replied_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "label": "Deal Room",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Deal Room",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Link",
+   "label": "Version",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Deal Room Version",
+   "reqd": 1
+  },
+  {
+   "fieldname": "link",
+   "fieldtype": "Link",
+   "label": "Link",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Deal Room Link",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Type",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "Question\nRevision Request",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sender",
+   "fieldtype": "Data",
+   "label": "Recipient",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "line_name",
+   "fieldtype": "Data",
+   "label": "Related Item",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Small Text",
+   "label": "Message",
+   "read_only": 1,
+   "no_copy": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "New\nAnswered",
+   "default": "New",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reply",
+   "fieldtype": "Small Text",
+   "label": "Reply",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "replied_by",
+   "fieldtype": "Link",
+   "label": "Replied By",
+   "read_only": 1,
+   "no_copy": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "replied_on",
+   "fieldtype": "Datetime",
+   "label": "Replied On",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "hash",
+ "in_create": 1
+}

@@ -1,0 +1,102 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "name": "Deal Room Link",
+ "module": "Deal Room",
+ "engine": "InnoDB",
+ "creation": "2026-12-29 16:20:00",
+ "modified": "2026-12-29 16:20:00",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "room",
+  "recipient_name",
+  "recipient_email",
+  "expires_on",
+  "revoked",
+  "token_digest"
+ ],
+ "fields": [
+  {
+   "fieldname": "room",
+   "fieldtype": "Link",
+   "label": "Deal Room",
+   "options": "Deal Room",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "recipient_name",
+   "fieldtype": "Data",
+   "label": "Recipient",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "recipient_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Datetime",
+   "label": "Expires On",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "revoked",
+   "fieldtype": "Check",
+   "label": "Revoked",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "token_digest",
+   "fieldtype": "Data",
+   "label": "Token Digest",
+   "hidden": 1,
+   "unique": 1,
+   "print_hide": 1,
+   "report_hide": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "permissions": [
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "autoname": "hash",
+ "in_create": 1
+}

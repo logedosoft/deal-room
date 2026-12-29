@@ -1,0 +1,96 @@
+Create Link,Link Oluştur
+Publish Revision,Revizyonu Yayınla
+Revision {0} is ready. The customer still sees the previous version.,{0} revizyonu hazır. Müşteri hâlâ önceki sürümü görüyor.
+Create a Deal Room from a submitted Quotation.,Deal Room'u onaylanmış bir tekliften oluşturun.
+Recipient,Alıcı
+Expires On,Son Geçerlilik
+Revoke,İptal Et
+Revoked,İptal Edildi
+No links yet.,Henüz link yok.
+Version No,Sürüm No
+Published On,Yayın Tarihi
+The recipient will lose access immediately. Continue?,Alıcının erişimi hemen kapanır. Devam edilsin mi?
+Leave empty to use the default.,Boş bırakırsanız varsayılan süre kullanılır.
+Link is ready,Link hazır
+Copy it now. For security this link cannot be shown again; you can always create a new one.,Şimdi kopyalayın. Güvenlik nedeniyle bu link bir daha gösterilemez; istediğiniz zaman yenisini oluşturabilirsiniz.
+Revision waiting to be published,Yayınlanmayı bekleyen revizyon
+Closing the room disables all of its links.,Oda kapatılınca bütün linkleri çalışmaz.
+Page Language,Sayfa Dili
+Responsible,Sorumlu
+Links and Versions,Linkler ve Sürümler
+Page Content,Sayfa İçeriği
+Welcome Message,Karşılama Mesajı
+"Link (video, page)","Link (video, sayfa)"
+Deal Room Settings,Deal Room Ayarları
+Brand Name,Marka Adı
+Leave empty to use the company name.,Boş bırakırsanız şirket adı kullanılır.
+Must be a public file.,Herkese açık dosya olmalı.
+Brand Color,Marka Rengi
+Contact Line,İletişim Satırı
+Default Link Validity (Days),Varsayılan Link Süresi (Gün)
+Public Address,Dış Adres
+Only a submitted Quotation can be published.,Yalnızca onaylanmış teklif yayınlanabilir.
+"This Quotation is expired, closed or already ordered.","Bu teklifin süresi dolmuş, kapatılmış veya siparişe dönüşmüş."
+There is no revision waiting to be published.,Yayınlanmayı bekleyen revizyon yok.
+Expiry date must be in the future.,Son geçerlilik tarihi ileri bir tarih olmalı.
+This revision is ready in Deal Room {0}. Publish it there to show it to the customer.,Bu revizyon {0} odasında hazır. Müşteriye göstermek için oradan yayınlayın.
+Row {0}: add either a file or a link.,Satır {0}: ya dosya ya da link ekleyin.
+Row {0}: the link must start with https://,Satır {0}: link https:// ile başlamalı.
+Row {0}: you do not have access to this file.,Satır {0}: bu dosyaya erişiminiz yok.
+{0} cannot be changed by hand.,{0} elle değiştirilemez.
+A published version cannot be changed.,Yayınlanmış sürüm değiştirilemez.
+Question,Soru
+Revision Request,Revizyon İsteği
+Related Item,İlgili Kalem
+Replied By,Yanıtlayan
+Replied On,Yanıt Tarihi
+Answered,Yanıtlandı
+Accepted On,Onay Tarihi
+Accepted Statement,Onay Beyanı
+accepted {0},{0} teklifini onayladı
+asked a question,soru sordu
+requested a revision,revizyon istedi
+Write a reply.,Bir yanıt yazın.
+The customer will see this on the page. No email is sent.,Müşteri bunu sayfada görür. E-posta gönderilmez.
+An acceptance record cannot be changed.,Onay kaydı değiştirilemez.
+An acceptance record cannot be deleted.,Onay kaydı silinemez.
+This room has an accepted Quotation and cannot be deleted. Close it instead.,"Bu odada onaylanmış teklif var, silinemez. Bunun yerine odayı kapatın."
+Visit Tracking,Ziyaret Takibi
+Tracking Mode,Takip Şekli
+Notice Only,Yalnızca Bilgilendir
+Ask First,Önce İzin İste
+"Notice Only: tracking starts at once, the customer sees a notice and can turn it off. Ask First: nothing is recorded until the customer allows it.","Yalnızca Bilgilendir: ölçüm hemen başlar, müşteri bilgilendirmeyi görür ve ölçümü kapatabilir. Önce İzin İste: müşteri izin verene kadar hiçbir ziyaret kaydedilmez."
+Visit Alerts,Ziyaret Bildirimleri
+All Visits,Bütün Ziyaretler
+First Visit and New Devices,İlk Ziyaret ve Yeni Cihazlar
+Keep Visit Data (Days),Ziyaret Verisini Saklama (Gün)
+"After this, visits are separated from the person and only totals remain.","Bu süreden sonra ziyaretler kişiden ayrılır, yalnızca toplamlar kalır."
+Privacy Notice (Turkish),Aydınlatma Metni (Türkçe)
+Privacy Notice (English),Aydınlatma Metni (İngilizce)
+Leave empty to use the built-in text. Have a lawyer review the final text.,Boş bırakırsanız hazır metin kullanılır. Son metni bir hukukçuya kontrol ettirin.
+opened the quotation for the first time,teklifi ilk kez açtı
+"link was opened on a new device, it may be another person","linki yeni bir cihazda açıldı, başka biri olabilir"
+came back to the quotation,teklife geri döndü
+First Visit,İlk Ziyaret
+New Device,Yeni Cihaz
+Computer,Bilgisayar
+Phone or Tablet,Telefon veya Tablet
+No visits yet.,Henüz ziyaret yok.
+Introduction,Giriş
+Products and services,Ürün ve hizmetler
+Totals,Tutar özeti
+Questions,Sorular
+Acceptance,Onay
+Versions,Sürümler
+{0} sec,{0} sn
+{0} min,{0} dk
+Anonymized,Anonim
+Visit,Ziyaret
+Device,Cihaz
+Started On,Başlangıç
+Last Seen,Son Etkinlik
+Active Time,Etkin Süre
+Active Seconds,Etkin Süre (sn)
+Opened Documents,Açılan Belgeler
+Estimated interest by section,Bölümlere göre tahmini ilgi
+Based on how long sections were on screen. It does not prove that they were read.,Bölümlerin ekranda kaldığı süreye dayanır. Okunduğunu kanıtlamaz.
